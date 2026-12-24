@@ -39,9 +39,11 @@ KITAPLAR = [
 def yukle(db: Session):
     if db.scalar(select(Kullanici.id)):
         return
+    hesaplar = {}
     for ad in ("gorevli", "deniz", "ada", "cem"):
-        db.add(Kullanici(kullanici_adi=ad, sifre_ozeti=ozet("Kampus123!"),
-                         rol="kutuphaneci" if ad == "gorevli" else "uye"))
+        hesaplar[ad] = Kullanici(kullanici_adi=ad, sifre_ozeti=ozet("Kampus123!"),
+                                 rol="kutuphaneci" if ad == "gorevli" else "uye")
+        db.add(hesaplar[ad])
     db.flush()
     for i, (ad, yazar, yil, tur) in enumerate(KITAPLAR, 1):
         kitap = Kitap(baslik=ad, yazar=yazar, yayin_yili=yil, kategori=tur, isbn=f"978000{i:07}")
@@ -52,7 +54,7 @@ def yukle(db: Session):
             if j == 1 and i in (1, 2, 4, 8, 12):
                 n.durum = "oduncte"
                 t = simdi() - timedelta(days=17 if i == 4 else i)
-                db.add(Odunc(nusha=n, kullanici_id=2 if i in (1, 4) else 3,
+                db.add(Odunc(nusha=n, kullanici=hesaplar["deniz" if i in (1, 4) else "ada"],
                              alis_tarihi=t, son_iade_tarihi=t + timedelta(days=14)))
     db.commit()
 

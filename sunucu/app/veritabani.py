@@ -36,7 +36,7 @@ class Base(DeclarativeBase):
 def oturum(request: Request):
     with Session(motor, expire_on_commit=False) as db:
         # Sayım ve yazma arasına başka bir yazar giremesin.
-        if request.method in {"POST", "PUT", "DELETE", "PATCH"} and request.url.path != "/auth/token":
+        if request.method in {"POST", "PUT", "DELETE", "PATCH"} and not request.url.path.endswith("/auth/token"):
             db.connection().exec_driver_sql("BEGIN IMMEDIATE")
         yield db
 

@@ -198,3 +198,17 @@ def test_hiz_siniri(c):
     for _ in range(12):
         assert c.post("/auth/token", data={"username": "yok", "password": "abc"}).status_code == 401
     assert c.post("/auth/token", data={"username": "yok", "password": "abc"}).status_code == 429
+
+
+def test_barkod_ve_yetki(c):
+    assert c.get("/nushalar?barkod=B1", headers=c.memur).json()["id"] == 1
+    assert c.get("/nushalar?barkod=B1", headers=c.ali).status_code == 403
+    assert c.get("/nushalar?barkod=YOK", headers=c.memur).status_code == 404
+
+
+def test_sifre_gizli(c):
+    r = c.post("/auth/kayit", json={"kullaniciAdi": "ada", "sifre": "kisa"})
+    assert r.status_code == 422 and "kisa" not in r.text
+    r = c.get("/auth/ben", headers=c.ali)
+    assert set(r.json()) == {"id", "kullaniciAdi", "rol"}
+    assert r.headers["x-content-type-options"] == "nosniff"
