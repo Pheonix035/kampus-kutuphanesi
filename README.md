@@ -74,7 +74,7 @@ Yollar doğrudan FastAPI içindir. Tek portlu kurulumda, Vite veya nginx üzerin
 ## Ek özellikleri deneme
 
 1. **E1** İki farklı pencerede deniz ve gorevli oturumlarını aç. Deniz ile 1984 için rezervasyon yapıp Hesabım ekranında bekle. Görevli panelinde K002-1 için iade al. Deniz'e canlı bildirim gelir. Sıradaki üyeye ayrılan son nüsha başkasına verilemez.
-2. **E2** Docker ve Compose kuruluysa önce yukarıdaki gibi sunucu/.env dosyasını oluştur. Depo kökünde `docker compose up --build` çalıştır. [127.0.0.1:8080](http://127.0.0.1:8080) açılır. `docker compose down` sonrasında tekrar açarak verinin korunduğunu kontrol et. SQLite, kitaplar adlı birimde saklanır.
+2. **E2** Docker Desktop açıkken ve `sunucu/.env` hazırken Windows'ta **Docker-Baslat.cmd** dosyasına çift tıkla veya depo kökünde `docker compose up --build --wait` çalıştır. [127.0.0.1:8080](http://127.0.0.1:8080) adresinde deneme hesabı oluştur. `docker compose down` ve `docker compose up --wait` sonrasında bu hesapla tekrar giriş yap. Docker verisi `kitaplar` adlı birimde saklanır. Yerel 8081 kurulumundaki kayıtlar bu birime taşınmaz. `down` komutuna `-v` ekleme, bu seçenek birimi siler.
 3. **E3** `python -m pytest -q -k "hiz_siniri or sifre_gizli or arama"` komutu hız sınırını, güvenlik başlığını, hassas girdinin saklanmasını ve sorgu uzunluğunu sınar. Dakikada 12 giriş isteğinden sonrası 429 alır.
 4. **E4** “Orwell” ara. Roman filtresini seç, sayfayı yenile. Süzgeçler URL'de korunur. API'de `/kitaplar?q=Orwell&sayfa=2&boyut=1` ile ikinci kaydı doğrula.
 5. **E5** Deniz hesabından Kürk Mantolu Madonna için “7 gün uzat” seç. İkinci uzatma ve aktif rezervasyon varken uzatma 409 döner. `python -m pytest -q -k "uzatma or rezervasyon"` ile doğrula.
@@ -83,7 +83,8 @@ Yollar doğrudan FastAPI içindir. Tek portlu kurulumda, Vite veya nginx üzerin
 
 - 24 pytest vakası geçiyor. Testler geçici bir SQLite dosyasında çalışıyor. FastAPI TestClient, kurulu Starlette sürümünde httpx için gelecekteki uyumluluk uyarısı veriyor.
 - TypeScript ve üretim derlemesi geçti. Chrome'da kayıt, oturumun yenilemede korunması, çıkış, arama, filtreler, rezervasyon, canlı iade, ödünç limiti ve korumalı sayfa denendi.
-- Docker yapılandırması hazır. Bu bilgisayarda Docker bulunmadığı için çalıştırılmadı.
+- Docker CLI 29.10.2 ve Compose v5.8.1 ile `docker compose config --quiet` geçti. İki hizmet ve kitaplar birimi tanındı. Konteynerlerin birlikte çalışması ve kalıcı birim davranışı henüz doğrulanmadı.
+- Yerel arayüz, API, Vite geliştirme ve önizleme sunucularında `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff` ve `Referrer-Policy: no-referrer` doğrulandı. Docker kurulumunda bu başlıkları nginx ayarlar.
 - Uygulama tek sunucu süreci ve düşük trafikli ders demosu için tasarlandı. Bildirim bağlantıları ve hız sınırı bellekte. Bir ters vekil arkasında giriş sınırı aynı IP'yi paylaşan istemcileri birlikte etkileyebilir. Oturum iki saat geçerli, belirteç sekmenin sessionStorage alanında kalır. Çıkış bu sekmedeki belirteci siler. Bağlantı kesilirse sayfayı yenile.
 - Hazır rezervasyon iptale veya teslim almaya kadar korunur. Geçmişi olan kitap ve nüshaların silinmesi engellenir. Boşta kalan son nüsha, kitap kaydı korunurken tek başına silinemez.
 - Geliştirme ve ders gösterimi için hazırlanmıştır. Canlı hizmete geçmeden önce gerçek hesap yönetimi, HTTPS, yedekleme ve ortak oturum altyapısı gerekir.

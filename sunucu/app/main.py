@@ -39,5 +39,5 @@ async def basliklar(request: Request, call_next):
     yanit.headers["X-Content-Type-Options"] = "nosniff"
     yanit.headers["X-Frame-Options"] = "DENY"
     yanit.headers["Referrer-Policy"] = "no-referrer"
-    yanit.headers["Cache-Control"] = "no-store"
+    yanit.headers.setdefault("Cache-Control", "no-store")
     return yanit

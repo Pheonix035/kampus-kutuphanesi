@@ -9,4 +9,10 @@ const proxy = {
   },
 }
 
-export default defineConfig({ plugins: [react()], server: { proxy }, preview: { proxy } })
+const headers = {
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'no-referrer',
+}
+
+export default defineConfig({ plugins: [react()], server: { proxy, headers }, preview: { proxy, headers } })

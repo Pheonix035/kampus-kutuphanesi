@@ -215,3 +215,5 @@ def test_sifre_gizli(c):
     r = c.get("/auth/ben", headers=c.ali)
     assert set(r.json()) == {"id", "kullaniciAdi", "rol"}
     assert r.headers["x-content-type-options"] == "nosniff"
+    assert r.headers["x-frame-options"] == "DENY"
+    assert r.headers["referrer-policy"] == "no-referrer"
