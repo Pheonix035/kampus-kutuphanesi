@@ -267,6 +267,43 @@ export function NushaFormu({ kitap: k }: { kitap: Kitap }) {
   )
 }
 
+type Envanter = {
+  kitapSayisi: number
+  nushaSayisi: number
+  rafta: number
+  oduncte: number
+  kayip: number
+}
+
+function EnvanterOzeti() {
+  const { veri, hata } = useYukle<Envanter>('/envanter')
+  if (!veri) return <p role="status">{hata || 'Kitaplar sayılıyor…'}</p>
+  return (
+    <dl className="envanter" aria-label="Koleksiyon özeti" aria-live="polite">
+      <div>
+        <dt>Farklı kitap</dt>
+        <dd>{veri.kitapSayisi}</dd>
+      </div>
+      <div>
+        <dt>Toplam nüsha</dt>
+        <dd>{veri.nushaSayisi}</dd>
+      </div>
+      <div>
+        <dt>Rafta</dt>
+        <dd>{veri.rafta}</dd>
+      </div>
+      <div>
+        <dt>Ödünçte</dt>
+        <dd>{veri.oduncte}</dd>
+      </div>
+      <div>
+        <dt>Kayıp</dt>
+        <dd>{veri.kayip}</dd>
+      </div>
+    </dl>
+  )
+}
+
 export function Yonetim() {
   const { yap, mesgul } = useOturum()
   const [kod, setKod] = useState('')
@@ -280,6 +317,7 @@ export function Yonetim() {
       <p>
         Bir kitabı veya nüshayı düzenlemek için <Link to="/">katalogdan kitabı seç.</Link>
       </p>
+      <EnvanterOzeti />
       <div className="ikili">
         <div>
           <section className="panel">

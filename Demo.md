@@ -41,7 +41,7 @@ $env:DATABASE_URL = "sqlite:///./demo-$(Get-Date -Format yyyyMMddHHmmss).db"
 
 **Göster** — Deniz ile 1984 kartında “Rezerve et” düğmesine, sonra “Sıradasın · Hesabım” bağlantısına tıkla. İlk pencereyi açık bırak. Diğer pencerede gorevli olarak giriş yap. Gecikenleri filtrele ve filtreyi kapat. K002-1 için İade al. İlk pencereye dön.
 
-“Rafta hiç nüsha kalmadığı için Deniz bu kitaba sıra alabiliyor. Bekleyen rezervasyonu burada görüyorum. İkinci pencerede görevli olarak aktif ödünçleri ve gecikenleri takip edebiliyorum. Ada'nın aldığı kitabı iade alıyorum. Bu işlem eski kaydı silmeden iade tarihini işliyor. İlk sıradaki Deniz'e kitap ayrılıyor. Üyenin sayfasını yenilemeden bildirim geldi ve rezervasyon teslime hazır oldu.”
+“Rafta hiç nüsha kalmadığı için Deniz bu kitaba sıra alabiliyor. Bekleyen rezervasyonu burada görüyorum. Görevli panelinde farklı kitap sayısını ve nüshaların dağılımını görüyorum. İade aldığımda raftaki nüsha sayısı bir artacak. Ada'nın aldığı kitabı iade alıyorum. Bu işlem eski kaydı silmeden iade tarihini işliyor. İlk sıradaki Deniz'e kitap ayrılıyor. Üyenin sayfasını yenilemeden bildirim geldi ve rezervasyon teslime hazır oldu.”
 
 ## 02.30–03.20 · Ödünç, 409 ve iade
 
@@ -53,7 +53,7 @@ $env:DATABASE_URL = "sqlite:///./demo-$(Get-Date -Format yyyyMMddHHmmss).db"
 
 **Göster** — Terminalde `.\.venv\Scripts\python.exe -m pytest -q` çalıştır. Sonuçları göster. Vakit kalırsa `app/modeller.py` içindeki `tek_aktif_odunc` satırını aç.
 
-“Testler, örnek katalogdan bağımsız geçici bir veritabanı kullanıyor. Yetkisiz erişimi, başkasının rezervasyonunu iptal etme girişimini, çifte ödüncü, süre uzatmayı ve bildirim sırasını kontrol ediyorum. Burada 24 testin geçtiğini görüyoruz. Kısmi indeks yalnız aktif ödünçleri kapsadığı için eski iade kayıtları korunurken aynı kitap yeniden ödünç verilebiliyor.”
+“Testler, örnek katalogdan bağımsız geçici bir veritabanı kullanıyor. Yetkisiz erişimi, başkasının rezervasyonunu iptal etme girişimini, çifte ödüncü, süre uzatmayı ve bildirim sırasını kontrol ediyorum. Burada 26 testin geçtiğini görüyoruz. Kısmi indeks yalnız aktif ödünçleri kapsadığı için eski iade kayıtları korunurken aynı kitap yeniden ödünç verilebiliyor.”
 
 ## Sözlü savunma için üç soru
 

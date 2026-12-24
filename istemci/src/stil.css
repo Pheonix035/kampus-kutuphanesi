@@ -554,6 +554,60 @@ nav {
 .detay h3 {
   margin: 32px 0 10px;
 }
+.envanter {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px 0;
+  margin: 22px 0;
+  padding: 18px 0;
+  background: #e8f1eb;
+  color: var(--yesil);
+  border-radius: 15px;
+  text-align: center;
+}
+.envanter div + div {
+  border-left: 1px solid #c9dbd0;
+}
+.envanter dt {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.envanter dd {
+  margin: 3px 0 0;
+  font: 2rem/1.15 Georgia, serif;
+}
+.envanter div:nth-child(n + 3) dt::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #22845b;
+}
+.envanter div:nth-child(4) dt::before {
+  background: #c8821a;
+}
+.envanter div:nth-child(5) dt::before {
+  background: #b44437;
+}
+@media (max-width: 620px) {
+  .envanter {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .envanter div {
+    grid-column: span 2;
+  }
+  .envanter div:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+  .envanter div:nth-child(3) {
+    border-left: 0;
+  }
+  .envanter dd {
+    font-size: 1.6rem;
+  }
+}
 .ikili,
 .detay {
   display: grid;

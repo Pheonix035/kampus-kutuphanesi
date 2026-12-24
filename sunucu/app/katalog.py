@@ -5,10 +5,25 @@ from sqlalchemy.orm import selectinload
 from .islemler import bul, engelle, hazirla, sira
 from .kimlik import Gorevli
 from .modeller import Kitap, Nusha, Odunc, Rezervasyon
-from .semalar import Katalog, KitapCikti, KitapEkle, KitapGirdi, NushaCikti, NushaDuzenle, NushaGirdi
+from .semalar import (
+    EnvanterOzeti, Katalog, KitapCikti, KitapEkle, KitapGirdi, NushaCikti, NushaDuzenle, NushaGirdi,
+)
 from .veritabani import DB, kucult
 
 router = APIRouter()
+
+
+@router.get("/envanter", response_model=EnvanterOzeti)
+def envanter(db: DB, gorevli: Gorevli):
+    # Her kitap tek kez, her barkod ise ayrı bir nüsha olarak sayılır.
+    sorgu = select(
+        select(func.count(Kitap.id)).scalar_subquery().label("kitap_sayisi"),
+        func.count(Nusha.id).label("nusha_sayisi"),
+        func.count().filter(Nusha.durum == "rafta").label("rafta"),
+        func.count().filter(Nusha.durum == "oduncte").label("oduncte"),
+        func.count().filter(Nusha.durum == "kayip").label("kayip"),
+    )
+    return db.execute(sorgu).mappings().one()
 
 
 @router.get("/kitaplar", response_model=Katalog)

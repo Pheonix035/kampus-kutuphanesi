@@ -66,6 +66,7 @@ Yollar doğrudan FastAPI içindir. Tek portlu kurulumda, Vite veya nginx üzerin
 | POST /kitaplar, PUT veya DELETE /kitaplar/{id} | Görevli | İlk barkodla oluşturma, düzenleme ve silme |
 | POST /kitaplar/{id}/nushalar, PUT veya DELETE /nushalar/{id} | Görevli | Nüsha işlemleri |
 | GET /nushalar?barkod=…, GET /uyeler | Görevli | Barkoddan nüsha ve üye numaraları |
+| GET /envanter | Görevli | Katalogdaki farklı kitap sayısı, toplam nüsha ve rafta, ödünçte, kayıp nüsha sayıları |
 | GET /oduncler?gecikmis=true | Görevli | Gecikmişler. Parametresiz tüm aktifler |
 | POST /oduncler, POST /oduncler/{id}/iade | Görevli | nushaId ve kullaniciId ile ödünç, ardından iade |
 | GET /oduncler/benim, POST /oduncler/{id}/uzat | Üye | Kendi geçmişi ve süre uzatma |
@@ -83,9 +84,9 @@ Yollar doğrudan FastAPI içindir. Tek portlu kurulumda, Vite veya nginx üzerin
 
 ## Test ve sınırlar
 
-- 24 pytest vakası geçiyor. Testler geçici bir SQLite dosyasında çalışıyor. FastAPI TestClient, kurulu Starlette sürümünde httpx için gelecekteki uyumluluk uyarısı veriyor.
+- 26 pytest vakası geçiyor. Testler geçici bir SQLite dosyasında çalışıyor. FastAPI TestClient, kurulu Starlette sürümünde httpx için gelecekteki uyumluluk uyarısı veriyor.
 - TypeScript ve üretim derlemesi geçti. Chrome'da kayıt, oturumun yenilemede korunması, çıkış, arama, filtreler, rezervasyon, canlı iade, ödünç limiti ve korumalı sayfa denendi.
-- Docker CLI 29.10.2 ve Compose v5.8.1 ile iki imaj derlendi. Ana kurulumda 8080 üzerinden arayüz ve API doğrulandı. Aynı imajlarla kurulan ayrı test ortamında bir üye kaydedildi ve 1984 için rezervasyon yapıldı. Konteynerler kaldırılıp aynı birimle tekrar oluşturulduğunda üye giriş yaptı ve rezervasyonunu gördü. İade sonrası WebSocket bildirimi nginx üzerinden ulaştı. Sunucu imajında 24 test geçti.
+- Docker CLI 29.10.2 ve Compose v5.8.1 ile iki imaj derlendi. Ana kurulumda 8080 üzerinden arayüz ve API doğrulandı. Aynı imajlarla kurulan ayrı test ortamında bir üye kaydedildi ve 1984 için rezervasyon yapıldı. Konteynerler kaldırılıp aynı birimle tekrar oluşturulduğunda üye giriş yaptı ve rezervasyonunu gördü. İade sonrası WebSocket bildirimi nginx üzerinden ulaştı. Sunucu imajında 26 test geçti.
 - Yerel arayüz, API, Vite geliştirme ve önizleme sunucuları ile Docker'daki nginx yanıtlarında `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff` ve `Referrer-Policy: no-referrer` doğrulandı.
 - Uygulama tek sunucu süreci ve düşük trafikli ders demosu için tasarlandı. Bildirim bağlantıları ve hız sınırı bellekte. Bir ters vekil arkasında giriş sınırı aynı IP'yi paylaşan istemcileri birlikte etkileyebilir. Oturum iki saat geçerli, belirteç sekmenin sessionStorage alanında kalır. Çıkış bu sekmedeki belirteci siler. Bağlantı kesilirse sayfayı yenile.
 - Hazır rezervasyon iptale veya teslim almaya kadar korunur. Geçmişi olan kitap ve nüshaların silinmesi engellenir. Boşta kalan son nüsha, kitap kaydı korunurken tek başına silinemez.

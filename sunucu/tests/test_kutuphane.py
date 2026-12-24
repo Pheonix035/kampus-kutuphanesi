@@ -75,6 +75,25 @@ def test_katalog(c):
     assert c.get("/kitaplar/44").status_code == 404
 
 
+def test_envanter_yetkisi(c):
+    assert c.get("/envanter").status_code == 401
+    assert c.get("/envanter", headers=c.ali).status_code == 403
+
+
+def test_envanter_sayilari(c):
+    def ozet():
+        return c.get("/envanter", headers=c.memur).json()
+
+    assert ozet() == dict(kitapSayisi=5, nushaSayisi=5, rafta=5, oduncte=0, kayip=0)
+    yeni = c.post("/kitaplar/1/nushalar", headers=c.memur, json={"barkod": "B6"}).json()
+    assert ozet() == dict(kitapSayisi=5, nushaSayisi=6, rafta=6, oduncte=0, kayip=0)
+    c.put(f"/nushalar/{yeni['id']}", headers=c.memur, json={"barkod": "B6", "durum": "kayip"})
+    ver(c)
+    assert ozet() == dict(kitapSayisi=5, nushaSayisi=6, rafta=4, oduncte=1, kayip=1)
+    iade(c)
+    assert ozet() == dict(kitapSayisi=5, nushaSayisi=6, rafta=5, oduncte=0, kayip=1)
+
+
 def test_arama(c):
     assert c.get("/kitaplar?q=insan&kategori=Roman&sayfa=2&boyut=2").json()["kitaplar"][0]["id"] == 4
     assert c.get("/kitaplar?q=çetin").json()["toplam"] == 5

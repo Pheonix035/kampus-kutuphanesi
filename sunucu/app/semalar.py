@@ -75,6 +75,14 @@ class Katalog(Model):
     kategoriler: list[str]
 
 
+class EnvanterOzeti(Model):
+    kitap_sayisi: int
+    nusha_sayisi: int
+    rafta: int
+    oduncte: int
+    kayip: int
+
+
 class OduncGirdi(Model):
     kullanici_id: int = Field(gt=0)
     nusha_id: int = Field(gt=0)
