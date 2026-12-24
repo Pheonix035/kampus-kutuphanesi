@@ -4,6 +4,8 @@ Aşağıdaki metin konuşma taslağıdır. Kendi ifadelerinle anlat. Kodun çal�
 
 ## Kayıttan önce
 
+- **Docker ile gösterim** için [8080 adresini](http://127.0.0.1:8080) iki ayrı pencerede aç. Uygulama kapalıysa Docker Desktop'ı açıp proje klasöründe `Docker-Baslat.cmd` dosyasını çalıştır. Kayıtta `docker compose ps` ile iki hizmeti gösterebilirsin. Bu yöntemde aşağıdaki 8082 kurulumunu atla. Docker'daki kayıtlar yerel 8081 kurulumundan ayrıdır.
+
 - İlk kurulumdaki örnek veriyi kullan. 1984, ada üzerinde olmalı. Deniz'in iki aktif ödüncü bulunmalı. K002-1 ile K003-1 barkodlarını bir yere not et.
 - Test için gerçek veriyi korumak istersen ayrı bir PowerShell penceresinde, depo kökünden şu komutları çalıştır. Her çalıştırmada yeni bir gösterim dosyası oluşur. Ana veritabanına dokunmaz.
 

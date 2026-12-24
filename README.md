@@ -8,6 +8,8 @@ Ziyaretçiler kataloğu tarar. Üyeler rafta bulunmayan kitaplara sıra alır, k
 
 ## Hazır Windows kurulumu
 
+**Docker ile** Docker Desktop hazırken [Docker-Baslat.cmd](Docker-Baslat.cmd) dosyasına çift tıkla. Ekranda hazır mesajını gördüğünde [8080 adresini](http://127.0.0.1:8080) aç. Docker kurulumu kendi SQLite birimini kullanır. Yerel kurulumdaki hesaplar burada görünmez.
+
 Bu bilgisayarda sunucu kapalıysa **Baslat.cmd** dosyasına çift tıkla, ardından [kütüphaneyi aç](http://127.0.0.1:8081). API belgeleri [Swagger UI](http://127.0.0.1:8081/api/docs) içinde. Başlatıcı derlenmiş arayüzü kullanır. İstemci kodunu değiştirirsen yeniden derle. Sunucuyu kendi açtığın terminalde Ctrl+C ile durdurabilirsin.
 
 ## Sıfırdan kurulum
@@ -83,8 +85,8 @@ Yollar doğrudan FastAPI içindir. Tek portlu kurulumda, Vite veya nginx üzerin
 
 - 24 pytest vakası geçiyor. Testler geçici bir SQLite dosyasında çalışıyor. FastAPI TestClient, kurulu Starlette sürümünde httpx için gelecekteki uyumluluk uyarısı veriyor.
 - TypeScript ve üretim derlemesi geçti. Chrome'da kayıt, oturumun yenilemede korunması, çıkış, arama, filtreler, rezervasyon, canlı iade, ödünç limiti ve korumalı sayfa denendi.
-- Docker CLI 29.10.2 ve Compose v5.8.1 ile `docker compose config --quiet` geçti. İki hizmet ve kitaplar birimi tanındı. Konteynerlerin birlikte çalışması ve kalıcı birim davranışı henüz doğrulanmadı.
-- Yerel arayüz, API, Vite geliştirme ve önizleme sunucularında `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff` ve `Referrer-Policy: no-referrer` doğrulandı. Docker kurulumunda bu başlıkları nginx ayarlar.
+- Docker CLI 29.10.2 ve Compose v5.8.1 ile iki imaj derlendi. Ana kurulumda 8080 üzerinden arayüz ve API doğrulandı. Aynı imajlarla kurulan ayrı test ortamında bir üye kaydedildi ve 1984 için rezervasyon yapıldı. Konteynerler kaldırılıp aynı birimle tekrar oluşturulduğunda üye giriş yaptı ve rezervasyonunu gördü. İade sonrası WebSocket bildirimi nginx üzerinden ulaştı. Sunucu imajında 24 test geçti.
+- Yerel arayüz, API, Vite geliştirme ve önizleme sunucuları ile Docker'daki nginx yanıtlarında `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff` ve `Referrer-Policy: no-referrer` doğrulandı.
 - Uygulama tek sunucu süreci ve düşük trafikli ders demosu için tasarlandı. Bildirim bağlantıları ve hız sınırı bellekte. Bir ters vekil arkasında giriş sınırı aynı IP'yi paylaşan istemcileri birlikte etkileyebilir. Oturum iki saat geçerli, belirteç sekmenin sessionStorage alanında kalır. Çıkış bu sekmedeki belirteci siler. Bağlantı kesilirse sayfayı yenile.
 - Hazır rezervasyon iptale veya teslim almaya kadar korunur. Geçmişi olan kitap ve nüshaların silinmesi engellenir. Boşta kalan son nüsha, kitap kaydı korunurken tek başına silinemez.
 - Geliştirme ve ders gösterimi için hazırlanmıştır. Canlı hizmete geçmeden önce gerçek hesap yönetimi, HTTPS, yedekleme ve ortak oturum altyapısı gerekir.
