@@ -1,6 +1,7 @@
 import os
 import secrets
 from datetime import datetime, timedelta
+from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import pytest
@@ -24,6 +25,8 @@ hesaplar = ("memur", "ali", "ece")
 
 @pytest.fixture(scope="module")
 def yetki():
+    if Path(motor.url.database).resolve() != Path(gecici.name, "test.db").resolve():
+        raise RuntimeError("Testler yalnız geçici veritabanında çalıştırılabilir.")
     Base.metadata.create_all(motor)
     with Session(motor) as db:
         for ad in hesaplar:
