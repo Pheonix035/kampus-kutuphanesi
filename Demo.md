@@ -37,7 +37,7 @@ $env:DATABASE_URL = "sqlite:///./demo-$(Get-Date -Format yyyyMMddHHmmss).db"
 
 ## 01.40–02.30 · Rezervasyon ve canlı bildirim
 
-**Göster** — Deniz ile 1984'ü aç, Rezerve et, Rezervasyonlarımı gör. İlk pencereyi açık bırak. Diğer pencerede gorevli olarak giriş yap. Gecikenleri filtrele ve filtreyi kapat. K002-1 için İade al. İlk pencereye dön.
+**Göster** — Deniz ile 1984 kartında “Rezerve et” düğmesine, sonra “Sıradasın · Hesabım” bağlantısına tıkla. İlk pencereyi açık bırak. Diğer pencerede gorevli olarak giriş yap. Gecikenleri filtrele ve filtreyi kapat. K002-1 için İade al. İlk pencereye dön.
 
 “Rafta hiç nüsha kalmadığı için Deniz bu kitaba sıra alabiliyor. Bekleyen rezervasyonu burada görüyorum. İkinci pencerede görevli olarak aktif ödünçleri ve gecikenleri takip edebiliyorum. Ada'nın aldığı kitabı iade alıyorum. Bu işlem eski kaydı silmeden iade tarihini işliyor. İlk sıradaki Deniz'e kitap ayrılıyor. Üyenin sayfasını yenilemeden bildirim geldi ve rezervasyon teslime hazır oldu.”
 

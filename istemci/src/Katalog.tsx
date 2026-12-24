@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useLocation, useParams, useSearchParams } from 'react-router'
-import { Durum, useOturum, useYukle, type Kitap, type Liste, api } from './api'
+import { Durum, useOturum, useYukle, type Kitap, type Liste, type Rez, api } from './api'
 import { Kapak, Manzara } from './Sanat'
 import { Simge } from './Simge'
 import { KitapFormu, NushaFormu } from './Yonetim'
@@ -13,7 +13,52 @@ function Etiket({ k }: { k: Kitap }) {
   )
 }
 
+function useRezervasyonlar() {
+  const { kisi } = useOturum()
+  const { veri } = useYukle<Rez[]>(kisi?.rol === 'uye' ? '/rezervasyonlar/benim' : '')
+  return veri?.filter((r) => r.durum === 'bekliyor' || r.durum === 'hazir')
+}
+
+function Rezervasyon({ k, kayit, detay = false }: { k: Kitap; kayit?: Rez; detay?: boolean }) {
+  const { kisi, kontrol, yap, mesgul } = useOturum()
+  if (kontrol || kisi?.rol === 'kutuphaneci') return null
+  if (kayit)
+    return (
+      <Link className="rez-link" to="/hesabim">
+        {kayit.durum === 'hazir' ? 'Teslime hazır' : 'Sıradasın'} · Hesabım →
+      </Link>
+    )
+  if (k.rafta > 0)
+    return detay ? (
+      <div>
+        <button disabled>Rezerve et</button>
+        <p>Rafta nüsha olduğu için rezervasyon kapalı. Kitabı görevliden ödünç alabilirsin.</p>
+      </div>
+    ) : null
+  if (!kisi)
+    return (
+      <Link className="dugme" to={'/giris?kitap=' + k.id}>
+        Rezervasyon için giriş yap
+      </Link>
+    )
+  return (
+    <button
+      disabled={mesgul}
+      onClick={() =>
+        yap(
+          () => api('/rezervasyonlar', 'POST', { kitapId: k.id }),
+          k.baslik + ' için rezervasyon oluşturuldu.',
+        )
+      }
+    >
+      Rezerve et
+    </button>
+  )
+}
+
 export function Katalog() {
+  const { kisi } = useOturum()
+  const kayitlar = useRezervasyonlar()
   const [p, degistir] = useSearchParams()
   const [liste, gorunum] = useState(false)
   const q = p.get('q') || ''
@@ -109,6 +154,12 @@ export function Katalog() {
             <Link to="/">Filtreleri temizle ×</Link>
           </div>
         )}
+        {kisi?.rol === 'uye' && (
+          <p className="rez-bilgi">
+            Raftaki kitapları görevliden ödünç alabilirsin. Rafta nüsha kalmadığında “Rezerve et” ile
+            sıraya girebilirsin.
+          </p>
+        )}
         {!veri ? (
           <Durum hata={hata} />
         ) : veri.kitaplar.length === 0 ? (
@@ -118,21 +169,21 @@ export function Katalog() {
         ) : (
           <div className={'koleksiyon ' + (liste ? 'liste' : '')}>
             {veri.kitaplar.map((k) => (
-              <Link
-                key={k.id}
-                className="kart"
-                to={'/kitaplar/' + k.id}
-                state={{ geri: '/?' + p.toString() }}
-              >
+              <article key={k.id} className="kart" aria-label={k.baslik}>
                 <div className="sergi">
                   <Kapak kitap={k} />
                 </div>
                 <div className="bilgi">
-                  <h3>{k.baslik}</h3>
+                  <h3>
+                    <Link to={'/kitaplar/' + k.id} state={{ geri: '/?' + p.toString() }}>
+                      {k.baslik}
+                    </Link>
+                  </h3>
                   <p>{k.yazar}</p>
                   <Etiket k={k} />
+                  <Rezervasyon k={k} kayit={kayitlar?.find((r) => r.kitapId === k.id)} />
                 </div>
-              </Link>
+              </article>
             ))}
           </div>
         )}
@@ -166,8 +217,8 @@ export function Detay() {
   const { id } = useParams()
   const konum = useLocation()
   const { veri: k, hata } = useYukle<Kitap>('/kitaplar/' + id)
-  const { kisi, yap, mesgul } = useOturum()
-  const [ayrildi, ayir] = useState(false)
+  const { kisi } = useOturum()
+  const kayitlar = useRezervasyonlar()
   if (!k) return <Durum hata={hata} />
   return (
     <>
@@ -195,30 +246,7 @@ export function Detay() {
               <span>{{ oduncte: 'Ödünçte', rafta: 'Rafta', kayip: 'Kayıp' }[n.durum]}</span>
             </div>
           ))}
-          {k.rafta > 0 ? (
-            <p>Ödünç almak için kütüphane görevlisine başvurabilirsin.</p>
-          ) : kisi?.rol === 'kutuphaneci' ? null : !kisi ? (
-            <Link className="dugme" to={'/giris?kitap=' + k.id}>
-              Rezervasyon için giriş yap
-            </Link>
-          ) : ayrildi ? (
-            <Link to="/hesabim">Rezervasyonlarımı gör →</Link>
-          ) : (
-            <button
-              disabled={mesgul}
-              onClick={async () => {
-                if (
-                  await yap(
-                    () => api('/rezervasyonlar', 'POST', { kitapId: k.id }),
-                    'Rezervasyon oluşturuldu.',
-                  )
-                )
-                  ayir(true)
-              }}
-            >
-              Rezerve et
-            </button>
-          )}
+          <Rezervasyon k={k} detay kayit={kayitlar?.find((r) => r.kitapId === k.id)} />
         </div>
       </section>
       {kisi?.rol === 'kutuphaneci' && (

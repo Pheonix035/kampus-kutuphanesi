@@ -317,6 +317,7 @@ nav {
   box-shadow: 0 2px 5px #17383105;
 }
 .kart {
+  position: relative;
   font-weight: 400;
   transition: 0.2s;
   color: #182520;
@@ -423,6 +424,35 @@ nav {
   font-size: 1.045rem;
   letter-spacing: -0.018em;
   text-wrap: initial;
+}
+.bilgi h3 a {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+}
+.bilgi h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.kart:focus-within {
+  outline: 2px solid var(--yesil);
+}
+.bilgi > button,
+.bilgi > a {
+  position: relative;
+  width: 100%;
+  margin-top: 12px;
+  padding: 8px 4px;
+  text-align: center;
+  font-size: 0.87rem;
+}
+.rez-bilgi {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #e7efe9;
+  color: var(--yesil);
+  font-size: 0.94rem;
 }
 .bilgi p {
   margin: 4px 0 13px;
