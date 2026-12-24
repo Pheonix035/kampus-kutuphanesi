@@ -36,6 +36,12 @@ def detay(kimlik: int, db: DB):
     return bul(db, Kitap, kimlik)
 
 
+@router.get("/nushalar", response_model=NushaCikti)
+def barkod_ara(db: DB, gorevli: Gorevli, barkod: str = Query(min_length=1, max_length=40)):
+    kimlik = db.scalar(select(Nusha.id).where(Nusha.barkod == barkod))
+    return bul(db, Nusha, kimlik or -1)
+
+
 @router.post("/kitaplar", status_code=201, response_model=KitapCikti)
 def ekle(veri: KitapEkle, db: DB, gorevli: Gorevli):
     kitap = Kitap(**veri.model_dump(exclude={"barkod"}), nushalar=[Nusha(barkod=veri.barkod)])
