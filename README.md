@@ -91,4 +91,4 @@ Yollar doğrudan FastAPI içindir. Tek portlu kurulumda, Vite veya nginx üzerin
 - Uygulama tek sunucu süreci ve düşük trafikli ders demosu için tasarlandı. Bildirim bağlantıları ve hız sınırı bellekte. Bir ters vekil arkasında giriş sınırı aynı IP'yi paylaşan istemcileri birlikte etkileyebilir. Oturum iki saat geçerli, belirteç sekmenin sessionStorage alanında kalır. Çıkış bu sekmedeki belirteci siler. Bağlantı kesilirse sayfayı yenile.
 - Hazır rezervasyon iptale veya teslim almaya kadar korunur. Geçmişi olan kitap ve nüshaların silinmesi engellenir. Boşta kalan son nüsha, kitap kaydı korunurken tek başına silinemez.
 - Geliştirme ve ders gösterimi için hazırlanmıştır. Canlı hizmete geçmeden önce gerçek hesap yönetimi, HTTPS, yedekleme ve ortak oturum altyapısı gerekir.
-- Yapay zekâ kullanımı ve tasarım kararları raporda belirtilmiştir. Yerel Git geçmişindeki Codex kayıtları otomatik katkıları gösterir. GitHub'a gönderim, Teams işlemleri ve kişisel ses kaydı yapılmamıştır.
+- Yapay zekâ kullanımı ve tasarım kararları [proje raporunda](Rapor.pdf) açıklanmıştır. Git geçmişindeki Codex kayıtları otomatik katkıları gösterir.
