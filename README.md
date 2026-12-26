@@ -4,7 +4,7 @@ IST4017 Web Programlama · Proje 1 · Ödünç ve rezervasyon sistemi
 
 Ziyaretçiler kataloğu tarar. Üyeler rafta bulunmayan kitaplara sıra alır, kendi kayıtlarını yönetir. Kütüphaneci barkodla ödünç verir, iade alır ve envanteri düzenler.
 
-[Proje raporu](Rapor.pdf) · [Sesli demo için çekim planı ve metin](Demo.md)
+[Proje raporu](Rapor.pdf)
 
 ## Hazır Windows kurulumu
 
