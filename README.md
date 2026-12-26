@@ -1,6 +1,6 @@
 # Kampüs Kütüphanesi
 
-IST4017 Web Programlama · Proje 1 · Ödünç ve rezervasyon sistemi
+BILB4005 Web Programlama · Proje 1 · Ödünç ve rezervasyon sistemi
 
 Ziyaretçiler kataloğu tarar. Üyeler rafta bulunmayan kitaplara sıra alır, kendi kayıtlarını yönetir. Kütüphaneci barkodla ödünç verir, iade alır ve envanteri düzenler.
 
